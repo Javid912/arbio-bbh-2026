@@ -27,10 +27,12 @@ Set `SANDBOX_PORT` to use another port with Docker, or `PORT` to use one with No
 
 | URL | What |
 |---|---|
-| `/` | Reservations to pick from: in the apartment now, arriving soon, upcoming |
+| `/` | All 95 reservations, filterable by status and searchable, most relevant first |
 | `/stay/<reservationId>` | The guest page, e.g. `/stay/rsv-198d6c3f0eda` (arrives today, Lindenhof Studio 11) |
 | `/stay/<reservationId>#/checkin-guide` | Directly on a screen: `#/checkin-guide`, `#/parking-guide`, `#/report-issue`, `#/faq` |
-| `/api/stay/<reservationId>` | The page data as JSON |
+| `/api/stay/<reservationId>` | The page data for one reservation, as JSON |
+| `/api/reservations` | Every reservation record, as JSON |
+| `/data/<file>.json` | The data pack files, read-only (e.g. `/data/units.json`) |
 
 The **☰ Screens** button (bottom left) comes from the original mock. It switches the page
 into other states, such as a parking offer, registration pending or city tax due, and opens

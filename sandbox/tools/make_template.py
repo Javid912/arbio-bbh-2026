@@ -41,6 +41,7 @@ REPLACEMENTS: list[tuple[str, str, int | None]] = [
     ("loft-berlin-2026", "{{wifiPassword}}", None),
     # guest and booking
     ("Lena Fischer", "{{guestName}}", None),
+    ('Log out">LF</button>', 'Log out">{{initials}}</button>', 1),
     ('chekinGuest(1, "Lena", "Fischer")', "chekinGuest(1, {{json:firstName}}, {{json:lastName}})", 1),
     ("2 guests", "{{guestsLabel}}", None),
     ("rsv-7f3a9c21e4b0", "{{reservationId}}", None),

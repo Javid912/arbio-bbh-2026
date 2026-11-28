@@ -152,6 +152,7 @@ export function guestPage(db, reservationId) {
     wifiName: wifi?.ssid ?? "Ask us",
     wifiPassword: wifi?.password ?? "Ask us",
     guestName: guest.fullName,
+    initials: `${guest.firstName?.[0] ?? ""}${guest.lastName?.[0] ?? ""}`.toUpperCase(),
     firstName: guest.firstName,
     lastName: guest.lastName,
     guestsLabel: `${guests} ${guests === 1 ? "guest" : "guests"}`,
@@ -165,10 +166,21 @@ export function guestPage(db, reservationId) {
   };
 }
 
-/** Reservations worth demoing: arriving soon or in the apartment now, earliest first. */
+export const STATE_LABELS = {
+  during_stay: "In the apartment",
+  pre_checkin: "Arriving soon",
+  confirmed: "Upcoming",
+  booked: "Booked",
+  post_checkout: "Checked out",
+  completed: "Completed",
+  cancelled: "Cancelled",
+  expired: "Expired",
+  no_show: "No-show",
+};
+
+/** All reservations, the most relevant first: in-house, arriving, upcoming, then the past. */
 export function demoReservations(db) {
-  const order = { during_stay: 0, pre_checkin: 1, confirmed: 2 };
-  return db.reservations
-    .filter((r) => r.lifecycleState in order)
-    .sort((a, b) => order[a.lifecycleState] - order[b.lifecycleState] || a.arrivalDate.localeCompare(b.arrivalDate));
+  const order = Object.keys(STATE_LABELS);
+  const rank = (r) => (order.includes(r.lifecycleState) ? order.indexOf(r.lifecycleState) : order.length);
+  return [...db.reservations].sort((a, b) => rank(a) - rank(b) || a.arrivalDate.localeCompare(b.arrivalDate));
 }

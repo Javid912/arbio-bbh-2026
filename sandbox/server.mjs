@@ -4,7 +4,8 @@
 //   node sandbox/server.mjs                 -> http://localhost:8070
 //
 // Routes
-//   /                            all reservations, filterable (in-house and arriving first)
+//   /                            the guest page of DEFAULT_RESERVATION (a guest arriving today)
+//   /reservations                all reservations, filterable, to open any guest's page
 //   /stay/<reservationId>        the guest page for that reservation (#/checkin-guide etc. work)
 //   /api/stay/<reservationId>    the same data as JSON
 //   /api/reservations            every reservation (raw records)
@@ -39,6 +40,8 @@ const assistant = {
 };
 
 const db = loadData(DATA_DIR);
+// Opened at "/": a guest arriving on the snapshot day (Lindenhof Studio 11).
+const DEFAULT_RESERVATION = process.env.DEFAULT_RESERVATION ?? "rsv-198d6c3f0eda";
 const DATA_FILES = readdirSync(DATA_DIR).filter((f) => f.endsWith(".json")).sort();
 const template = readFileSync(join(HERE, "web", "guest-page.html"), "utf8");
 
@@ -162,7 +165,11 @@ export function createSandboxServer() {
     if (proxied(url.pathname)) return proxyHttp(req, res);
     if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "Method not allowed", "text/plain");
     if (url.pathname === "/healthz") return send(res, 200, "ok", "text/plain");
-    if (url.pathname === "/") return send(res, 200, indexPage());
+    if (url.pathname === "/") {
+      res.writeHead(302, { location: `/stay/${DEFAULT_RESERVATION}` });
+      return res.end();
+    }
+    if (url.pathname === "/reservations") return send(res, 200, indexPage());
     if (url.pathname === "/api/reservations") return send(res, 200, JSON.stringify(demoReservations(db), null, 2), "application/json");
     const file = url.pathname.match(/^\/data\/([a-z_]+\.json)$/);
     if (file && DATA_FILES.includes(file[1])) {

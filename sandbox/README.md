@@ -27,7 +27,8 @@ Set `SANDBOX_PORT` to use another port with Docker, or `PORT` to use one with No
 
 | URL | What |
 |---|---|
-| `/` | All 95 reservations, filterable by status and searchable, most relevant first |
+| `/` | The interactive guest page of a guest arriving today (set `DEFAULT_RESERVATION` to change it) |
+| `/reservations` | All 95 reservations, filterable and searchable: open any guest's page |
 | `/stay/<reservationId>` | The guest page, e.g. `/stay/rsv-198d6c3f0eda` (arrives today, Lindenhof Studio 11) |
 | `/stay/<reservationId>#/checkin-guide` | Directly on a screen: `#/checkin-guide`, `#/parking-guide`, `#/report-issue`, `#/faq` |
 | `/api/stay/<reservationId>` | The page data for one reservation, as JSON |

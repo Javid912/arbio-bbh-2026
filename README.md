@@ -1,8 +1,3 @@
-> **This fork adds a runnable guest-page sandbox.** The Arbio guest reservation page is
-> filled with the reservations in this data pack, runs in Docker, and has a slot to test a
-> guest assistant on it. Run `docker compose up --build`, then open http://localhost:8070.
-> See [`sandbox/README.md`](sandbox/README.md). The data pack below is unchanged.
-
 # Arbio · From Guest Problem to Fixed
 
 Data pack for the Arbio track at BIG BERLIN HACK, 28 and 29 November 2026.

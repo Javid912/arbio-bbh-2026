@@ -1,0 +1,20 @@
+# Guest-page sandbox. `docker compose up --build`, then open http://localhost:8070
+#
+# To put an assistant on the page, set the ASSISTANT_* variables (in your shell or a .env
+# file next to this one). Example for Genie running on the host at port 8765:
+#   ASSISTANT_URL=http://host.docker.internal:8765
+#   ASSISTANT_SCRIPT=/genie/genie.js
+#   ASSISTANT_ATTRS=data-genie-site=arbio
+services:
+  sandbox:
+    build: .
+    ports:
+      - "${SANDBOX_PORT:-8070}:8080"
+    environment:
+      ASSISTANT_URL: ${ASSISTANT_URL:-}
+      ASSISTANT_SCRIPT: ${ASSISTANT_SCRIPT:-}
+      ASSISTANT_ATTRS: ${ASSISTANT_ATTRS:-}
+      ASSISTANT_PATHS: ${ASSISTANT_PATHS:-/genie/,/llm/,/ws/}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
